@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A3C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JUBI PACK Service</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --navy:#0B2A3C; --navy2:#17344A; --teal:#0A6E8A; --teal-dk:#08566C; --cyan:#0F98BA; --cyan-lt:#7FD3E6;
+  --tint:#E4F4F8; --bg:#EEF4F7; --card:#FFFFFF; --line:#D6E2E8; --line2:#C3D4DC;
+  --ink:#0B2A3C; --muted:#4E6270;
+  --green:#1B6B3D; --green-bg:#E1F3E8; --green-br:#3FC98A;
+  --amber:#8A5300; --amber-bg:#FFF0D6; --red:#8A1F1F; --red-bg:#FBE4E4;
+  --head:'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--head);margin:0}
+.hidden{display:none!important}
+
+/* header */
+.top{background:var(--navy);color:#fff;padding:calc(12px + var(--safe-t)) 16px 14px;display:flex;align-items:center;gap:10px}
+.top.big{flex-direction:column;align-items:stretch;gap:12px;padding:calc(16px + var(--safe-t)) 18px 18px;border-radius:0 0 22px 22px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;object-fit:contain}
+.brand b{font-family:var(--head);font-weight:800;font-size:17px;letter-spacing:.4px;display:block;line-height:1.1}
+.brand small{color:var(--cyan-lt);font-weight:600;font-size:12px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.iconbtn:active{background:rgba(255,255,255,.12)}
+.top h1{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{font-size:12px;color:#B9D3DE}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:20px;border:0;color:#fff;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#5FE0A0;flex-shrink:0}
+.dot.off{background:#F2B24C}.dot.err{background:#FF7A7A}.dot.busy{background:var(--cyan-lt);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.greet{font-size:13px;color:#B9D3DE}
+.greet+h1{font-size:23px}
+
+/* layout */
+.page{flex:1;padding:14px 16px 110px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.muted{color:var(--muted)}
+.small{font-size:13px}.xs{font-size:12px}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.sect h2{font-size:17px;font-weight:800}
+
+/* buttons */
+.btn{height:50px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:15px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:disabled{background:#9DB3BD;cursor:not-allowed}
+.btn.big{height:56px;font-size:16px;border-radius:14px;width:100%}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line2);font-weight:600}
+.btn.dash{background:#fff;color:var(--teal);border:2px dashed var(--cyan)}
+.btn.green{background:#1B8A52}
+.btn.sm{height:44px;font-size:14px;border-radius:10px}
+.btn.wa{background:#1A8F4C}
+.link{background:none;border:0;color:var(--teal);font-weight:700;padding:6px 0;font-size:13px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;white-space:nowrap}
+.chip.teal{color:var(--teal-dk);background:var(--tint)}
+.chip.amber{color:var(--amber);background:var(--amber-bg)}
+.chip.green{color:var(--green);background:var(--green-bg)}
+.chip.red{color:var(--red);background:var(--red-bg)}
+.chip.grey{color:var(--muted);background:#E8EEF1}
+
+/* stats & tabs */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{font-family:var(--head);font-size:22px;font-weight:800;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px}
+.tab{height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:13px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* job card in list */
+.job{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%;color:inherit}
+.job.active{border:2px solid var(--teal)}
+.thumb{width:56px;height:56px;border-radius:10px;background:#F2F7F9;object-fit:contain;flex-shrink:0}
+.job .site{font-size:16px;font-weight:700}
+.job .meta{font-size:12px;color:var(--teal);font-weight:600;display:flex;gap:12px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;font-size:14px}
+
+/* machine */
+.machine{display:flex;gap:12px;align-items:center;padding:10px 14px 10px 10px}
+.machine .pic{width:104px;height:100px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.machine .pic img{width:94px;height:94px;object-fit:contain}
+.machine .model{font-family:var(--head);font-size:16px;font-weight:800}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.input,textarea.input{height:48px;border-radius:12px;border:1px solid var(--line2);padding:0 14px;background:#fff;width:100%;font-size:16px}
+textarea.input{height:auto;min-height:72px;padding:12px 14px;resize:vertical}
+.input:focus{outline:2px solid var(--cyan);outline-offset:0;border-color:var(--cyan)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg button{height:52px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-weight:700;font-size:16px;color:var(--ink)}
+.seg button.on{border-color:var(--teal);background:var(--tint);color:var(--teal-dk)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* parts */
+.part{display:flex;flex-direction:column;gap:6px}
+.part.done{border:2px solid var(--green-br)}
+.part .nm{font-size:15px;font-weight:700}
+.part .q{font-size:15px;font-weight:800;color:var(--teal);white-space:nowrap}
+.pbtns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:2px}
+
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:14px;border:2px dashed var(--line2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;padding:0;color:var(--muted)}
+.ph.has{border:2px solid var(--green-br)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(11,42,60,.85);color:#fff;font-size:12px;font-weight:700;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ph .nm{font-size:13px;font-weight:700;color:var(--ink)}
+.ph.has .nm{display:none}
+
+/* timeline */
+details.tl summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);list-style:none;display:flex;justify-content:space-between}
+details.tl summary::-webkit-details-marker{display:none}
+.tlrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;font-size:13px;padding:3px 0}
+.tlrow span:first-child{color:var(--teal);font-weight:700}
+
+/* bottom bar */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(12px + var(--safe-b));z-index:5}
+.bottom>div{max-width:488px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.need{font-size:12px;color:var(--amber);text-align:center}
+
+/* summary card */
+.sum{background:var(--navy);color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sum .label{color:var(--cyan-lt)}
+.sum b{font-family:var(--head);font-size:20px;font-weight:800;display:block}
+.sum span{font-size:12px;color:#B9D3DE}
+
+/* signature */
+.sig{position:relative;height:170px;border-radius:12px;border:2px dashed var(--cyan);background:#fff;touch-action:none}
+.sig canvas{width:100%;height:100%;display:block;border-radius:10px}
+.sig .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;pointer-events:none}
+
+/* login */
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px 22px calc(32px + var(--safe-b));background:var(--navy);color:#fff}
+.login .logo{width:72px;height:72px;object-fit:contain}
+.login h1{font-size:28px;font-weight:800}
+.login .input{color:var(--ink)}
+.login label{color:#DCEAF0}
+.note{background:rgba(127,211,230,.14);border:1px solid rgba(127,211,230,.4);border-radius:12px;padding:10px 12px;font-size:13px;color:#DCEAF0}
+
+
+/* modal + toast + banner */
+.modal{position:fixed;inset:0;background:rgba(5,20,30,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:18px 16px calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}
+.sheet h2{font-size:18px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast.err{background:#8A1F1F}
+.banner{background:var(--red-bg);color:var(--red);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.banner.info{background:var(--amber-bg);color:var(--amber)}
+.demo{background:#FFE7A3;color:#5C3D00;font-size:12px;font-weight:600;text-align:center;padding:5px 10px}
+.done-ico{width:72px;height:72px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;margin:24px auto 6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<input id="cam" type="file" accept="image/*" capture="environment" class="hidden">
+
+<script>
+"use strict";
+/* =====================================================================
+   JUBI PACK Service — supervisor / engineer phone app
+   Works offline: every change is saved on the phone first and uploaded
+   to Supabase in order when there is signal.
+   ===================================================================== */
+const CFG = window.JP_CONFIG || {};
+const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
+const API_URL = (CFG.SUPABASE_URL || "").replace(/\/+$/, "");
+const API_KEY = CFG.SUPABASE_ANON_KEY || "";
+const IMG = { logoW: "img/logo-white.png", forklift: "img/forklift.jpg" };
+const KINDS = [
+  { k: "machine", label: "Machine" },
+  { k: "hour", label: "Hour reading" },
+  { k: "plate", label: "Number plate" },
+  { k: "part", label: "Spare part" },
+];
+const BRANDS = ["Toyota", "BYD"];
+const brandOf = d => d.job.machine_brand || (d.machine || {}).brand || "";
+const KIND_LABEL = Object.fromEntries(KINDS.map(x => [x.k, x.label]));
+const STATUS = {
+  assigned: ["Assigned", "teal"], in_progress: ["In progress", "amber"],
+  closed: ["Closed", "green"], cancelled: ["Cancelled", "grey"],
+};
+const ERRORS = {
+  LOGIN_FAILED: "Wrong mobile number or password.",
+  LOCKED: "Too many wrong passwords. Please try again after 15 minutes.",
+  SESSION_EXPIRED: "Please log in again.",
+  NOT_YOUR_JOB: "This job is not assigned to you.",
+  JOB_CLOSED: "This job is already closed.",
+  BAD_QTY: "Enter a quantity less than the assigned quantity.",
+  BAD_UPLOAD_PATH: "Photo upload link expired. It will be retried.",
+  PART_TEXT_REQUIRED: "Write the part name.",
+  BAD_BRAND: "Choose Toyota or BYD.",
+};
+
+/* ---------------- small helpers ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const num = v => (v === null || v === undefined || v === "" ? null : Number(v));
+const fmtNum = v => (v === null || v === undefined || v === "" ? "" : Number(v).toLocaleString("en-IN", { maximumFractionDigits: 1 }));
+const tz = { timeZone: "Asia/Kolkata" };
+const fmtTime = d => d ? new Date(d).toLocaleTimeString("en-GB", { ...tz, hour: "2-digit", minute: "2-digit" }) : "";
+const fmtDay = d => d ? new Date(d).toLocaleDateString("en-GB", { ...tz, day: "2-digit", month: "short" }) : "";
+const fmtDayTime = d => d ? fmtDay(d) + ", " + fmtTime(d) : "";
+const fmtLongDate = d => new Date(d).toLocaleDateString("en-GB", { ...tz, weekday: "short", day: "numeric", month: "short", year: "numeric" });
+function stampText(d) {
+  const p = new Intl.DateTimeFormat("en-GB", { ...tz, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(d);
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return `${g("day")}-${g("month")}-${g("year")} · ${g("hour")}:${g("minute")}:${g("second")} IST`;
+}
+function duration(from, to) {
+  const m = Math.max(0, Math.round((new Date(to) - new Date(from)) / 60000));
+  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} m` : `${m} min`;
+}
+function friendly(msg) {
+  msg = String(msg || "");
+  if (msg.startsWith("MISSING:")) return "Still needed: " + msg.slice(8).trim();
+  for (const k in ERRORS) if (msg.includes(k)) return ERRORS[k];
+  return msg || "Something went wrong.";
+}
+const ICON = {
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  cam: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  refresh: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+
+/* ---------------- phone storage (IndexedDB) for the upload queue and photos ---------------- */
+const IDB = (() => {
+  let dbp;
+  function db() {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      const r = indexedDB.open("jp-service", 1);
+      r.onupgradeneeded = () => {
+        r.result.createObjectStore("queue", { keyPath: "id", autoIncrement: true });
+        r.result.createObjectStore("blobs");
+      };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    return dbp;
+  }
+  async function tx(store, mode, fn) {
+    const d = await db();
+    return new Promise((res, rej) => {
+      const t = d.transaction(store, mode); const s = t.objectStore(store);
+      const out = fn(s);
+      t.oncomplete = () => res(out && "result" in out ? out.result : out);
+      t.onerror = () => rej(t.error);
+    });
+  }
+  return {
+    add: item => tx("queue", "readwrite", s => s.add(item)),
+    put: item => tx("queue", "readwrite", s => s.put(item)),
+    all: () => tx("queue", "readonly", s => s.getAll()),
+    del: id => tx("queue", "readwrite", s => s.delete(id)),
+    clear: () => tx("queue", "readwrite", s => s.clear()),
+    blobPut: (k, b) => tx("blobs", "readwrite", s => s.put(b, k)),
+    blobGet: k => tx("blobs", "readonly", s => s.get(k)),
+    blobDel: k => tx("blobs", "readwrite", s => s.delete(k)),
+    blobClear: () => tx("blobs", "readwrite", s => s.clear()),
+  };
+})();
+
+/* ---------------- server ---------------- */
+async function rpc(fn, args) {
+  if (DEMO) return Demo.rpc(fn, args || {});
+  const headers = { apikey: API_KEY, "Content-Type": "application/json" };
+  if (!API_KEY.startsWith("sb_")) headers.Authorization = "Bearer " + API_KEY;
+  let r;
+  try {
+    r = await fetch(`${API_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers, body: JSON.stringify(args || {}) });
+  } catch (e) { const er = new Error("offline"); er.offline = true; throw er; }
+  const txt = await r.text();
+  if (!r.ok) {
+    let msg = r.statusText;
+    try { const j = JSON.parse(txt); msg = j.message || j.hint || j.error || msg; } catch (_) {}
+    const er = new Error(msg); er.server = true; er.status = r.status; throw er;
+  }
+  return txt ? JSON.parse(txt) : null;
+}
+async function upload(path, blob) {
+  if (DEMO) { await sleep(150); return; }
+  const headers = { apikey: API_KEY, "Content-Type": blob.type || "image/jpeg", "x-upsert": "false" };
+  if (!API_KEY.startsWith("sb_")) headers.Authorization = "Bearer " + API_KEY;
+  let r;
+  try {
+    r = await fetch(`${API_URL}/storage/v1/object/job-photos/${path}`, { method: "POST", headers, body: blob });
+  } catch (e) { const er = new Error("offline"); er.offline = true; throw er; }
+  if (r.ok) return;
+  const txt = await r.text();
+  if (r.status === 409 || /already exists|Duplicate/i.test(txt)) return; // uploaded earlier, fine
+  const er = new Error("UPLOAD " + r.status + " " + txt.slice(0, 160)); er.server = true; er.status = r.status; er.upload = true; throw er;
+}
+
+/* ---------------- app state ---------------- */
+const S = {
+  session: null,            // {token, name, engineer_id}
+  offset: 0,                // server time minus phone time (ms)
+  jobs: [], details: {},    // cached from server
+  view: "login", jobId: null, tab: "open",
+  online: navigator.onLine, syncing: false, pending: 0, syncError: null, lastSync: null,
+  localPhotos: {},          // jobId -> kind -> {url, pending}
+  opSeq: 0, closedSummary: null,
+};
+const nowServer = () => new Date(Date.now() + S.offset);
+function loadSession() {
+  try {
+    S.session = JSON.parse(localStorage.getItem("jp_session") || "null");
+    S.offset = Number(localStorage.getItem("jp_offset") || 0);
+    if (S.session) {
+      const c = JSON.parse(localStorage.getItem("jp_cache_" + S.session.engineer_id) || "{}");
+      S.jobs = c.jobs || []; S.details = c.details || {}; S.lastSync = c.lastSync || null;
+    }
+  } catch (_) { S.session = null; }
+}
+function saveCache() {
+  if (!S.session) return;
+  try {
+    localStorage.setItem("jp_cache_" + S.session.engineer_id, JSON.stringify({ jobs: S.jobs, details: S.details, lastSync: S.lastSync }));
+    localStorage.setItem("jp_offset", String(S.offset));
+  } catch (_) {}
+}
+
+/* ---------------- local (optimistic) changes ---------------- */
+function listJob(id) { return S.jobs.find(j => j.id === id); }
+function addEvent(d, text) { d.events = d.events || []; d.events.push({ at: nowServer().toISOString(), text, local: true }); }
+const LOCAL = {
+  checkin(d, a) {
+    if (d.job.checkin_at) return;
+    d.job.checkin_at = nowServer().toISOString(); d.job.status = "in_progress";
+    addEvent(d, "Checked in on site · " + (a.p_lat == null ? "GPS not available" : "GPS ±" + Math.round(a.p_acc || 0) + " m"));
+    const l = listJob(d.job.id); if (l) { l.status = "in_progress"; l.checkin_at = d.job.checkin_at; }
+  },
+  save(d, a) {
+    for (const k in a.p_data) d.job[k] = k === "hour_reading" ? num(String(a.p_data[k]).replace(/[^0-9.]/g, "")) : a.p_data[k];
+    if ("hour_reading" in a.p_data && d.job.hour_reading != null) addEvent(d, "Hour meter " + fmtNum(d.job.hour_reading) + " h");
+    if ("machine_brand" in a.p_data) addEvent(d, "Machine brand · " + a.p_data.machine_brand);
+  },
+  part(d, a) {
+    const p = d.parts.find(x => x.id === a.p_job_part); if (!p) return;
+    p.status = a.p_status;
+    p.qty_used = a.p_status === "fitted" ? p.qty_assigned : a.p_status === "used_less" ? a.p_qty_used : a.p_status === "not_used" ? 0 : null;
+    p.fitted_at = a.p_status === "assigned" ? null : nowServer().toISOString();
+    addEvent(d, a.p_status === "fitted" ? `Fitted ${p.name} × ${fmtNum(p.qty_used)}` : a.p_status === "used_less" ? `Used ${fmtNum(p.qty_used)} of ${fmtNum(p.qty_assigned)} · ${p.name}` : a.p_status === "not_used" ? `Not used · ${p.name}` : `Undo · ${p.name}`);
+    const l = listJob(d.job.id); if (l) l.parts_done = d.parts.filter(x => x.status !== "assigned").length;
+  },
+  request(d, a) {
+    d.requests = d.requests || [];
+    d.requests.push({ part_text: a.p_text, qty: a.p_qty, note: a.p_note, status: "pending", created_at: nowServer().toISOString() });
+    addEvent(d, `Requested part from head office · ${a.p_text} × ${fmtNum(a.p_qty)}`);
+  },
+  photo(d, a) {
+    d.photos = d.photos || [];
+    if (!d.photos.some(p => p.kind === a.p_kind && p.local)) d.photos.push({ kind: a.p_kind, local: true });
+    addEvent(d, "Photo · " + KIND_LABEL[a.p_kind]);
+    const l = listJob(d.job.id); if (l) l.photo_kinds = new Set(d.photos.map(p => p.kind)).size;
+  },
+  close(d, a) {
+    Object.assign(d.job, { status: "closed", closed_at: nowServer().toISOString(), customer_name: a.data.customer_name, customer_mobile: a.data.customer_mobile, work_done: a.data.work_done });
+    addEvent(d, "Job closed · signed by " + a.data.customer_name);
+    const l = listJob(d.job.id); if (l) { l.status = "closed"; l.closed_at = d.job.closed_at; }
+  },
+};
+
+async function enqueue(op, jobId, args) {
+  const d = S.details[jobId];
+  if (d && LOCAL[op]) LOCAL[op](d, args);
+  S.opSeq++;
+  await IDB.add({ op, jobId, args, at: Date.now() });
+  S.pending++;
+  saveCache();
+  softRender();
+  sync();
+}
+
+/* ---------------- sync: upload queued changes in order, then refresh ---------------- */
+let syncAgain = false;
+async function runOp(item) {
+  const T = S.session.token; const a = item.args;
+  switch (item.op) {
+    case "checkin": return rpc("job_checkin", { p_token: T, p_job: item.jobId, p_lat: a.p_lat, p_lng: a.p_lng, p_acc: a.p_acc });
+    case "save": return rpc("job_save", { p_token: T, p_job: item.jobId, p_data: a.p_data });
+    case "part": return rpc("part_update", { p_token: T, p_job_part: a.p_job_part, p_status: a.p_status, p_qty_used: a.p_qty_used ?? null });
+    case "request": return rpc("part_request", { p_token: T, p_job: item.jobId, p_text: a.p_text, p_qty: a.p_qty, p_note: a.p_note || null });
+    case "photo": {
+      const blob = await IDB.blobGet(a.blobKey);
+      if (!blob) return; // photo data missing on phone; skip
+      await uploadWithTicket(item, a.p_kind, blob);
+      await rpc("photo_add", { p_token: T, p_job: item.jobId, p_kind: a.p_kind, p_path: item.path, p_device_at: a.p_device_at, p_lat: a.p_lat, p_lng: a.p_lng, p_acc: a.p_acc });
+      await IDB.blobDel(a.blobKey);
+      const lp = (S.localPhotos[item.jobId] || {})[a.p_kind]; if (lp && lp.blobKey === a.blobKey) lp.pending = false;
+      return;
+    }
+    case "close": {
+      const blob = await IDB.blobGet(a.sigKey);
+      if (!blob) throw Object.assign(new Error("Signature missing on this phone. Please sign again."), { server: true });
+      await uploadWithTicket(item, "signature", blob);
+      await rpc("job_close", { p_token: T, p_job: item.jobId, p_data: { ...a.data, signature_path: item.path } });
+      await IDB.blobDel(a.sigKey);
+      return;
+    }
+  }
+}
+async function uploadWithTicket(item, kind, blob) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (!item.path) {
+      const t = await rpc("photo_ticket", { p_token: S.session.token, p_job: item.jobId, p_kind: kind });
+      item.path = t.path; await IDB.put(item);
+    }
+    try { await upload(item.path, blob); return; }
+    catch (e) {
+      if (e.upload && attempt === 0 && (e.status === 400 || e.status === 403)) { item.path = null; await IDB.put(item); continue; }
+      throw e;
+    }
+  }
+}
+async function sync(manual) {
+  if (!S.session) return;
+  if (S.syncing) { syncAgain = true; return; }
+  S.syncing = true; S.syncError = null; renderStatus();
+  const seq = S.opSeq;
+  let failing = null;
+  try {
+    const t0 = Date.now();
+    const st = await rpc("server_now", {});
+    S.offset = Date.parse(st) - Math.round((t0 + Date.now()) / 2);
+    S.online = true;
+    const items = (await IDB.all()).sort((a, b) => a.id - b.id);
+    for (const it of items) {
+      failing = it;
+      await runOp(it);
+      await IDB.del(it.id);
+      S.pending = Math.max(0, S.pending - 1);
+    }
+    failing = null;
+    const jobs = await rpc("my_jobs", { p_token: S.session.token });
+    if (S.opSeq === seq) {
+      S.jobs = jobs || [];
+      const open = new Set(S.jobs.map(j => j.id));
+      for (const id of Object.keys(S.details)) if (!open.has(Number(id))) delete S.details[id];
+      if (S.jobId) S.details[S.jobId] = await rpc("job_detail", { p_token: S.session.token, p_job: S.jobId });
+    } else syncAgain = true;
+    S.lastSync = new Date().toISOString();
+    saveCache();
+    if (manual) toast("Up to date");
+  } catch (e) {
+    if (e.offline) { S.online = false; if (manual) toast("No signal. Changes are saved on this phone.", true); }
+    else if (String(e.message).includes("SESSION_EXPIRED")) { await logout(true); toast(ERRORS.SESSION_EXPIRED, true); }
+    else { S.syncError = { msg: friendly(e.message), item: failing }; }
+  } finally {
+    S.syncing = false;
+    S.pending = (await IDB.all()).length;
+    softRender();
+    if (syncAgain) { syncAgain = false; setTimeout(sync, 300); }
+  }
+}
+async function skipFailed() {
+  const it = S.syncError && S.syncError.item;
+  if (!it) return;
+  await IDB.del(it.id);
+  if (it.args && it.args.blobKey) await IDB.blobDel(it.args.blobKey);
+  S.syncError = null; toast("Change skipped"); sync();
+}
+
+/* ---------------- login / logout ---------------- */
+async function login(mobile, pin) {
+  const r = await rpc("engineer_login", { p_mobile: mobile, p_pin: pin });
+  if (!r || r.error) throw new Error(r ? r.error : "LOGIN_FAILED");
+  S.session = { token: r.token, name: r.name, engineer_id: r.engineer_id };
+  S.offset = Date.parse(r.server_now) - Date.now();
+  localStorage.setItem("jp_session", JSON.stringify(S.session));
+  loadSession();
+  S.view = "jobs"; render(); sync();
+}
+async function logout(force) {
+  if (!force && S.pending > 0) { toast(`${S.pending} change(s) not uploaded yet. Connect to internet first.`, true); return; }
+  if (S.session && !force) { try { await rpc("engineer_logout", { p_token: S.session.token }); } catch (_) {} }
+  if (S.session) localStorage.removeItem("jp_cache_" + S.session.engineer_id);
+  localStorage.removeItem("jp_session");
+  if (force) { /* keep queue so nothing is lost; it uploads after the next login */ } else { await IDB.clear(); await IDB.blobClear(); }
+  S.session = null; S.jobs = []; S.details = {}; S.jobId = null; S.view = "login";
+  closeModal(); render();
+}
+
+/* ---------------- navigation ---------------- */
+function go(view, jobId, fromBackButton) {
+  closeModal();
+  S.view = view; if (jobId !== undefined) S.jobId = jobId;
+  window.scrollTo(0, 0);
+  render();
+  if (view === "job" && S.jobId) loadJob(S.jobId);
+  if (!fromBackButton) {
+    if (view === "jobs" || view === "done") history.replaceState({ v: view }, "", "#" + view);
+    else history.pushState({ v: view }, "", "#" + view);
+  }
+}
+// phone Back button: sign-off -> job -> my jobs
+window.addEventListener("popstate", () => {
+  if (!S.session) return;
+  if ($("#modal").innerHTML) { closeModal(); history.pushState({ v: S.view }, "", "#" + S.view); return; }
+  if (S.view === "signoff") go("job", undefined, true);
+  else if (S.view !== "jobs") go("jobs", undefined, true);
+});
+async function loadJob(id) {
+  if (S.pending > 0) { sync(); return; }
+  try {
+    const d = await rpc("job_detail", { p_token: S.session.token, p_job: id });
+    if (S.pending === 0 && S.jobId === id) { S.details[id] = d; saveCache(); softRender(); }
+    S.online = true;
+  } catch (e) {
+    if (e.offline) { S.online = false; if (!S.details[id]) toast("No signal and this job is not saved on the phone yet.", true); renderStatus(); }
+    else toast(friendly(e.message), true);
+  }
+}
+// background updates must not wipe the signature pad or a field being typed in
+function softRender() {
+  if (S.view === "signoff" || isTyping()) renderStatus(); else render();
+}
+function isTyping() {
+  const a = document.activeElement;
+  return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.id !== "cam" && $("#app").contains(a);
+}
+
+/* ---------------- rendering ---------------- */
+function statusPill(compact) {
+  let cls = "", txt = "Online · synced";
+  if (S.syncing) { cls = "busy"; txt = "Syncing…"; }
+  else if (S.syncError) { cls = "err"; txt = "Sync problem"; }
+  else if (!S.online) { cls = "off"; txt = S.pending ? `Offline · ${S.pending} waiting` : "Offline"; }
+  else if (S.pending) { cls = "busy"; txt = `${S.pending} uploading`; }
+  if (compact) {
+    const n = S.pending ? `<span style="font-weight:700">${S.pending}</span>` : "";
+    return `<button class="pill compact" data-act="status" aria-label="Sync status: ${esc(txt)}" style="padding:5px 8px;min-height:30px"><span class="dot ${cls}"></span>${n}</button>`;
+  }
+  return `<button class="pill" data-act="status" aria-label="Sync status: ${esc(txt)}"><span class="dot ${cls}"></span>${esc(txt)}</button>`;
+}
+function renderStatus() { document.querySelectorAll(".pill[data-act=status]").forEach(el => (el.outerHTML = statusPill(el.classList.contains("compact")))); }
+function chip(st) { const s = STATUS[st] || [st, "grey"]; return `<span class="chip ${s[1]}">${esc(s[0])}</span>`; }
+function syncBanner() {
+  if (!S.syncError) return "";
+  return `<div class="banner"><b>Could not upload a change</b><span>${esc(S.syncError.msg)}</span>
+    <div class="row"><button class="btn sm line" data-act="retry">Try again</button>${S.syncError.item ? '<button class="btn sm line" data-act="skip">Skip this change</button>' : ""}</div></div>`;
+}
+
+function render() {
+  const app = $("#app");
+  if (!S.session) S.view = "login";
+  const demo = DEMO ? '<div class="demo">DEMO MODE · sample data, saved only on this phone</div>' : "";
+  const v = S.view;
+  if (v === "login") app.innerHTML = demo + viewLogin();
+  else if (v === "jobs") app.innerHTML = demo + viewJobs();
+  else if (v === "job") app.innerHTML = demo + viewJob();
+  else if (v === "signoff") { app.innerHTML = demo + viewSignoff(); setupSignature(); }
+  else if (v === "done") app.innerHTML = demo + viewDone();
+}
+
+function viewLogin() {
+  return `<div class="login">
+    <img class="logo" src="${IMG.logoW}" alt="JUBI PACK logo">
+    <div><h1>JUBI PACK Service</h1><div class="greet">Supervisor &amp; engineer app</div></div>
+    <form id="loginForm" class="grid" style="display:flex;flex-direction:column;gap:12px" autocomplete="on">
+      <div class="field"><label for="mobile">Mobile number</label>
+        <input class="input" id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></div>
+      <div class="field"><label for="pin">Password</label>
+        <input class="input" id="pin" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password given by head office" required></div>
+      <div id="loginErr" class="banner hidden" role="alert"></div>
+      <button class="btn big white" type="submit">Log in</button>
+    </form>
+    ${DEMO ? '<div class="note">Demo: mobile <b>9999999999</b>, password <b>test1234</b>. To connect to the real database, fill in <b>config.js</b>.</div>' : '<div class="note">Forgot password? Ask head office to reset it.</div>'}
+  </div>`;
+}
+
+function viewJobs() {
+  const n = S.session ? S.session.name.split(" ")[0] : "";
+  const hr = Number(new Date().toLocaleString("en-GB", { ...tz, hour: "2-digit", hour12: false }));
+  const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const open = S.jobs.filter(j => j.status === "assigned" || j.status === "in_progress");
+  const done = S.jobs.filter(j => j.status === "closed");
+  const list = S.tab === "open" ? open : done;
+  const cards = list.map(j => {
+    let meta;
+    if (j.status === "in_progress") meta = `<span>Checked in ${fmtTime(j.checkin_at)}</span><span>Parts ${j.parts_done}/${j.parts_total}</span><span>Photos ${Math.min(4, j.photo_kinds)}/4</span>`;
+    else if (j.status === "closed") meta = `<span>Closed ${fmtDayTime(j.closed_at)}</span>`;
+    else meta = `<span>Due ${fmtDay(j.due_date)}</span><span>${j.parts_total} spare${j.parts_total == 1 ? "" : "s"} assigned</span>`;
+    return `<button class="job ${j.status === "in_progress" ? "active" : ""}" data-act="open" data-id="${j.id}">
+      <div class="row between"><span class="xs muted" style="font-weight:600">${esc(j.job_no)} · ${esc(j.complaint_type)}</span>${chip(j.status)}</div>
+      <div class="row" style="gap:12px"><img class="thumb" src="${IMG.forklift}" alt="">
+        <div class="grow"><div class="site">${esc(j.site_name || "Site")}</div>
+        <div class="small muted">${esc([j.model, j.machine_no, j.problem].filter(Boolean).join(" · "))}</div></div></div>
+      <div class="meta">${meta}</div></button>`;
+  }).join("");
+  return `<header class="top big">
+      <div class="row between">
+        <div class="brand"><img src="${IMG.logoW}" alt="JUBI PACK logo"><div><b>JUBI PACK</b><small>After-sales service</small></div></div>
+        <div class="row" style="gap:4px">${statusPill()}<button class="iconbtn" data-act="menu" aria-label="Menu">${ICON.menu}</button></div>
+      </div>
+      <div><div class="greet">${esc(fmtLongDate(new Date()))}</div><h1>${greet}, ${esc(n)}</h1></div>
+    </header>
+    <main class="page">
+      ${syncBanner()}
+      <div class="stats">
+        <div class="stat"><b style="color:var(--teal)">${S.jobs.filter(j => j.status === "assigned").length}</b><span>Assigned</span></div>
+        <div class="stat"><b style="color:var(--amber)">${S.jobs.filter(j => j.status === "in_progress").length}</b><span>In progress</span></div>
+        <div class="stat"><b style="color:var(--green)">${done.length}</b><span>Closed</span></div>
+      </div>
+      <div class="row between">
+        <div class="tabs" role="tablist">
+          <button class="tab ${S.tab === "open" ? "on" : ""}" role="tab" aria-selected="${S.tab === "open"}" data-act="tab" data-tab="open">Open (${open.length})</button>
+          <button class="tab ${S.tab === "done" ? "on" : ""}" role="tab" aria-selected="${S.tab === "done"}" data-act="tab" data-tab="done">Done (${done.length})</button>
+        </div>
+        <button class="iconbtn" style="color:var(--teal)" data-act="refresh" aria-label="Refresh">${ICON.refresh}</button>
+      </div>
+      ${cards || `<div class="empty">${S.tab === "open" ? "No open jobs. New jobs from head office appear here." : "No closed jobs in the last 7 days."}</div>`}
+    </main>`;
+}
+
+function photoState(jobId, kind) {
+  const lp = (S.localPhotos[jobId] || {})[kind];
+  if (lp) return { url: lp.url, pending: lp.pending };
+  const d = S.details[jobId];
+  const sp = d && (d.photos || []).filter(p => p.kind === kind && !p.local).pop();
+  if (sp) return { done: true, at: sp.received_at };
+  if (d && (d.photos || []).some(p => p.kind === kind)) return { pending: true };
+  return null;
+}
+function readiness(d) {
+  const miss = [];
+  if (!d.job.checkin_at) miss.push("check-in");
+  if (d.job.hour_reading == null || d.job.hour_reading === "") miss.push("hour reading");
+  if (!brandOf(d)) miss.push("machine brand");
+  const nPh = KINDS.filter(k => photoState(d.job.id, k.k)).length;
+  if (nPh < 4) miss.push(`${4 - nPh} photo${4 - nPh > 1 ? "s" : ""}`);
+  const left = d.parts.filter(p => p.status === "assigned").length;
+  if (left) miss.push(`confirm ${left} spare${left > 1 ? "s" : ""}`);
+  return miss;
+}
+
+function viewJob() {
+  const d = S.details[S.jobId];
+  const lj = listJob(S.jobId);
+  const head = (title, sub, st) => `<header class="top"><button class="iconbtn" data-act="back" aria-label="Back to my jobs">${ICON.back}</button>
+    <div class="grow"><h1>${esc(title)}</h1><div class="sub">${esc(sub)}</div></div>${st ? chip(st) : ""}${statusPill(true)}</header>`;
+  if (!d) return head(lj ? lj.job_no : "Job", lj ? lj.site_name : "", lj && lj.status) + `<main class="page"><div class="empty">Loading job…</div></main>`;
+  const j = d.job, m = d.machine || {}, s = d.site || {};
+  const closed = j.status === "closed" || j.status === "cancelled";
+  const today = new Date().toISOString().slice(0, 10);
+  const warranty = m.warranty_end && m.warranty_end >= today;
+  let html = head(j.job_no, `${j.complaint_type} · ${s.name || ""}`, j.status) + `<main class="page">${syncBanner()}
+    <div class="card machine"><div class="pic"><img src="${IMG.forklift}" alt="Forklift"></div>
+      <div class="grow" style="display:flex;flex-direction:column;gap:3px">
+        <div class="model">${esc(m.model || "Machine")}</div>
+        <div class="small" style="color:var(--teal);font-weight:700">${esc(m.machine_no || "")}</div>
+        ${m.serial_no ? `<div class="xs muted">Serial ${esc(m.serial_no)}</div>` : ""}
+        ${warranty ? '<span class="chip green" style="align-self:flex-start">Under warranty</span>' : m.warranty_end ? '<span class="chip grey" style="align-self:flex-start">Out of warranty</span>' : ""}
+        ${m.last_hours != null ? `<div class="xs muted">Last reading ${fmtNum(m.last_hours)} h</div>` : ""}
+      </div></div>
+    ${j.problem ? `<div class="card"><div class="label">Problem reported</div><div style="margin-top:4px">${esc(j.problem)}</div></div>` : ""}`;
+
+  if (!j.checkin_at && !closed) {
+    html += `<div class="card" style="display:flex;flex-direction:column;gap:10px;text-align:center;padding:18px 14px">
+        <div style="font-weight:700">Reached the site?</div>
+        <div class="small muted">Check in to start the job. Time and GPS location are saved automatically.</div>
+        <button class="btn big" data-act="checkin">I'm on site · Check in</button></div>
+      ${partsSection(d, true)}${timeline(d)}</main>`;
+    return html;
+  }
+  if (closed) {
+    html += `<div class="card"><div class="label">Closed</div><div style="margin-top:4px">${esc(fmtDayTime(j.closed_at))} · signed by ${esc(j.customer_name || "")}</div>
+      ${j.work_done ? `<div class="small muted" style="margin-top:4px">${esc(j.work_done)}</div>` : ""}</div>
+      ${partsSection(d, true)}${photosSection(d, true)}${timeline(d, true)}</main>`;
+    return html;
+  }
+  const miss = readiness(d);
+  html += `<div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="hour">Hour meter reading (h)</label>
+        <input class="input" id="hour" data-save="hour_reading" type="text" inputmode="decimal" placeholder="e.g. 2421" value="${esc(j.hour_reading ?? "")}"></div>
+      <div class="field"><span style="font-size:13px;font-weight:600" id="brandLbl">Machine brand</span>
+        <div class="seg" role="radiogroup" aria-labelledby="brandLbl">${BRANDS.map(b => `<button type="button" role="radio" aria-checked="${brandOf(d) === b}" class="${brandOf(d) === b ? "on" : ""}" data-act="brand" data-brand="${b}">${b}</button>`).join("")}</div></div>
+    </div>
+    ${partsSection(d, false)}
+    ${photosSection(d, false)}
+    ${plateSection(d)}
+    ${timeline(d)}
+  </main>
+  <div class="bottom"><div>
+    ${miss.length ? `<div class="need">Still needed: ${esc(miss.join(" · "))}</div>` : ""}
+    <button class="btn big" data-act="signoff" ${miss.length ? "disabled" : ""}>Machine ready → Customer sign-off</button>
+  </div></div>`;
+  return html;
+}
+
+function partsSection(d, readonly) {
+  const parts = d.parts || [];
+  const rows = parts.map(p => {
+    const unit = p.unit && p.unit !== "pc" ? " " + p.unit : "";
+    let foot;
+    if (p.status === "assigned") {
+      foot = readonly ? '<span class="chip amber">Not confirmed yet</span>' : `<div class="pbtns">
+        <button class="btn sm green" data-act="fit" data-id="${p.id}">${ICON.check} Mark fitted</button>
+        <button class="btn sm line" data-act="less" data-id="${p.id}">Used less</button>
+        <button class="btn sm line" data-act="notused" data-id="${p.id}">Not used</button></div>`;
+    } else {
+      const label = p.status === "fitted" ? `Fitted ${fmtTime(p.fitted_at)}` : p.status === "used_less" ? `Used ${fmtNum(p.qty_used)} of ${fmtNum(p.qty_assigned)}` : "Not used";
+      foot = `<div class="row between"><span class="chip ${p.status === "not_used" ? "grey" : "green"}">${p.status !== "not_used" ? ICON.check : ""}${esc(label)}</span>
+        ${readonly ? "" : `<button class="link" data-act="undo" data-id="${p.id}">Undo</button>`}</div>`;
+    }
+    return `<div class="card part ${p.status !== "assigned" ? "done" : ""}">
+      <div class="row between" style="align-items:flex-start"><span class="nm">${esc(p.name)}</span><span class="q">× ${fmtNum(p.qty_assigned)}${esc(unit)}</span></div>
+      <div class="row" style="flex-wrap:wrap;gap:6px"><span class="xs muted">${esc([p.make, p.part_no, p.issue_from].filter(Boolean).join(" · "))}</span>
+        <span class="chip ${p.billing === "warranty" ? "green" : "amber"}">${p.billing === "warranty" ? "Warranty" : "Chargeable"}</span></div>
+      ${foot}</div>`;
+  }).join("");
+  const reqs = (d.requests || []).map(r => `<div class="row between small"><span>${esc(r.part_text)} × ${fmtNum(r.qty)}</span>
+      <span class="chip ${r.status === "approved" ? "green" : r.status === "rejected" ? "red" : "amber"}">${r.status === "pending" ? "Requested" : r.status === "approved" ? "Approved" : "Rejected"}</span></div>`).join("");
+  return `<div class="sect"><h2>Spares assigned</h2><span class="xs muted">by head office</span></div>
+    ${rows || '<div class="card small muted">No spares assigned for this job.</div>'}
+    ${reqs ? `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="label">Extra part requests</div>${reqs}</div>` : ""}
+    ${readonly ? "" : '<button class="btn dash" data-act="request">Need another part? Request from head office</button>'}`;
+}
+
+function photosSection(d, readonly) {
+  const tiles = KINDS.map(k => {
+    const st = photoState(d.job.id, k.k);
+    const inner = st && st.url ? `<img src="${st.url}" alt="${esc(k.label)} photo">` : st ? `<span style="color:var(--green)">${ICON.check.replace('width="14" height="14"', 'width="30" height="30"')}</span>` : ICON.cam;
+    const badge = st ? `<div class="cap"><span>${esc(k.label)}</span><span>${st.pending ? ICON.clock + " waiting" : "✓ saved"}</span></div>` : "";
+    const tag = readonly ? "div" : "button";
+    return `<${tag} class="ph ${st ? "has" : ""}" ${readonly ? "" : `data-act="photo" data-kind="${k.k}"`} aria-label="${esc(k.label)} photo${st ? " (taken — tap to retake)" : ""}">
+      ${inner}<span class="nm">${esc(k.label)}</span>${!st && !readonly ? '<span class="xs">Tap to take</span>' : ""}${badge}</${tag}>`;
+  }).join("");
+  return `<div class="sect"><h2>Required photos</h2><span class="xs muted">camera only · date &amp; time stamped</span></div>
+    <div class="photos">${tiles}</div>`;
+}
+
+function plateSection(d) {
+  const j = d.job, m = d.machine || {};
+  const f = (key, mkey, label, ph) => `<div class="field"><label for="${key}">${label}</label>
+    <input class="input" id="${key}" data-save="${key}" value="${esc(j[key] ?? m[mkey] ?? "")}" placeholder="${ph}"></div>`;
+  return `<div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div class="label">Number plate details</div>
+    <div class="xs muted">Check against the plate on the machine and correct if different.</div>
+    <div class="grid2">${f("plate_type", "plate_type", "Type", "EL30-Pro")}${f("plate_serial", "serial_no", "Serial No.", "50201263077")}
+    ${f("plate_mfg", "plate_mfg", "Manufactured", "2026.06")}${f("plate_capacity", "plate_capacity", "Capacity", "3000 kg")}</div>
+    ${f("plate_voltage", "plate_voltage", "System voltage", "80 V")}
+  </div>`;
+}
+
+function timeline(d, open) {
+  const ev = (d.events || []).slice().reverse();
+  if (!ev.length) return "";
+  return `<details class="card tl" ${open ? "open" : ""}><summary><span>TIMELINE · auto-stamped</span><span>${ev.length} ▾</span></summary>
+    <div style="margin-top:8px">${ev.map(e => `<div class="tlrow"><span>${esc(fmtDayTime(e.at))}</span><span>${esc(e.text)}${e.local ? ' <span class="xs muted">(on phone)</span>' : ""}</span></div>`).join("")}</div></details>`;
+}
+
+function viewSignoff() {
+  const d = S.details[S.jobId]; if (!d) return "";
+  const j = d.job;
+  const fitted = d.parts.filter(p => p.status === "fitted" || p.status === "used_less");
+  const war = fitted.filter(p => p.billing === "warranty").length;
+  return `<header class="top"><button class="iconbtn" data-act="tojob" aria-label="Back to job">${ICON.back}</button>
+      <div class="grow"><h1>Customer sign-off</h1><div class="sub">${esc(j.job_no)} · ${esc((d.machine || {}).machine_no || "")}</div></div>${statusPill(true)}</header>
+    <main class="page">
+      <div class="sum"><div class="label">Service summary</div>
+        <div class="grid2">
+          <div><b>${duration(j.checkin_at, nowServer())}</b><span>On site · ${fmtTime(j.checkin_at)} → ${fmtTime(nowServer())}</span></div>
+          <div><b>${fitted.length} part${fitted.length === 1 ? "" : "s"}</b><span>${war} warranty · ${fitted.length - war} chargeable</span></div>
+          <div><b>4 photos</b><span>Machine · hour · plate · part</span></div>
+          <div><b>${fmtNum(j.hour_reading)} h</b><span>Hour meter · ${esc(brandOf(d))}</span></div>
+        </div></div>
+      <div class="field"><label for="work">Work done (shown on the report)</label>
+        <textarea class="input" id="work" rows="3">${esc(j.work_done || "")}</textarea></div>
+      <div class="field"><label for="cname">Customer name</label>
+        <input class="input" id="cname" autocomplete="off" placeholder="Supervisor / in-charge name" value="${esc(j.customer_name || "")}"></div>
+      <div class="field"><label for="cmob">Customer mobile (report sent on WhatsApp)</label>
+        <input class="input" id="cmob" type="tel" inputmode="numeric" placeholder="10-digit mobile" value="${esc(j.customer_mobile || "")}"></div>
+      <div class="field"><div class="row between"><label>Customer signature</label><button class="link" data-act="clearsig">Clear</button></div>
+        <div class="sig"><canvas id="sigpad" aria-label="Signature pad — sign with your finger"></canvas><div class="hint" id="sighint">Sign here with finger</div></div></div>
+    </main>
+    <div class="bottom"><div>
+      <button class="btn big" data-act="close">Close job &amp; save report</button>
+      <div class="xs muted" style="text-align:center">Works without signal — uploads when the phone is back online</div>
+    </div></div>`;
+}
+
+function viewDone() {
+  const c = S.closedSummary || {};
+  const wa = c.mobile ? `https://wa.me/91${encodeURIComponent(c.mobile)}?text=${encodeURIComponent(c.text)}` : "";
+  return `<header class="top"><div class="brand grow"><img src="${IMG.logoW}" alt="JUBI PACK logo"><div><b>JUBI PACK</b><small>After-sales service</small></div></div>${statusPill()}</header>
+    <main class="page" style="text-align:center">
+      <div class="done-ico">${ICON.check.replace('width="14" height="14"', 'width="36" height="36"')}</div>
+      <h1 style="font-size:22px">Job closed</h1>
+      <div class="muted">${esc(c.jobNo || "")} · ${esc(c.machine || "")}</div>
+      ${S.pending ? `<div class="banner info" style="text-align:left">Saved on this phone. ${S.pending} item(s) will upload automatically when there is signal — keep the app installed and don't log out.</div>` : '<div class="chip green" style="align-self:center">Uploaded to head office</div>'}
+      ${wa ? `<a class="btn big wa" href="${wa}" target="_blank" rel="noopener">Send report to customer on WhatsApp</a>` : ""}
+      <button class="btn big line" data-act="back">Back to my jobs</button>
+    </main>`;
+}
+
+
+/* ---------------- photos: camera, stamp, compress ---------------- */
+let captureKind = null;
+function getPos() {
+  return new Promise(res => {
+    if (!navigator.geolocation) return res(null);
+    navigator.geolocation.getCurrentPosition(
+      p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
+      () => res(null), { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+  });
+}
+async function decodeImage(file) {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (_) {} }
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+}
+async function handlePhoto(file) {
+  const kind = captureKind; captureKind = null;
+  const d = S.details[S.jobId]; if (!file || !kind || !d) return;
+  if (file.lastModified && Math.abs(Date.now() - file.lastModified) > 5 * 60 * 1000) {
+    toast("This looks like an old photo. Please take a new photo with the camera now.", true); return;
+  }
+  toast("Adding date, time & location…");
+  const [pos, img] = await Promise.all([getPos(), decodeImage(file).catch(() => null)]);
+  if (!img) { toast("Could not read the photo. Please try again.", true); return; }
+  const W0 = img.width, H0 = img.height, scale = Math.min(1, 1280 / Math.max(W0, H0));
+  const w = Math.round(W0 * scale), h = Math.round(H0 * scale);
+  const fs = Math.max(15, Math.round(Math.max(w, h) * 0.022)), pad = Math.round(fs * 0.6), lh = Math.round(fs * 1.35);
+  const band = lh * 3 + pad * 2;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0, w, h);
+  g.fillStyle = "rgba(11,42,60,0.82)"; g.fillRect(0, h - band, w, band);
+  g.fillStyle = "#fff"; g.font = `600 ${fs}px Inter, Arial, sans-serif`; g.textBaseline = "top";
+  const when = nowServer();
+  const lines = [
+    stampText(when) + (S.online ? "" : " · saved offline"),
+    `${(d.machine || {}).machine_no || ""} · ${d.job.job_no} · ${KIND_LABEL[kind]}`,
+    `${(d.site || {}).name || ""} · ${pos ? "GPS " + pos.lat.toFixed(5) + ", " + pos.lng.toFixed(5) + " ±" + Math.round(pos.acc) + " m" : "GPS not available"} · ${S.session.name}`,
+  ];
+  lines.forEach((t, i) => {
+    let s = t; while (g.measureText(s).width > w - pad * 2 && s.length > 4) s = s.slice(0, -2);
+    g.fillText(s === t ? t : s + "…", pad, h - band + pad + i * lh);
+  });
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.72));
+  if (!blob) { toast("Could not save the photo.", true); return; }
+  const blobKey = uid();
+  await IDB.blobPut(blobKey, blob);
+  S.localPhotos[d.job.id] = S.localPhotos[d.job.id] || {};
+  const old = S.localPhotos[d.job.id][kind]; if (old && old.url) URL.revokeObjectURL(old.url);
+  S.localPhotos[d.job.id][kind] = { url: URL.createObjectURL(blob), pending: true, blobKey };
+  toast(KIND_LABEL[kind] + " photo saved");
+  enqueue("photo", d.job.id, { p_kind: kind, blobKey, p_device_at: when.toISOString(), p_lat: pos ? pos.lat : null, p_lng: pos ? pos.lng : null, p_acc: pos ? pos.acc : null });
+}
+async function restoreLocalPhotos() {
+  for (const it of await IDB.all()) {
+    if (it.op !== "photo") continue;
+    const b = await IDB.blobGet(it.args.blobKey); if (!b) continue;
+    S.localPhotos[it.jobId] = S.localPhotos[it.jobId] || {};
+    S.localPhotos[it.jobId][it.args.p_kind] = { url: URL.createObjectURL(b), pending: true, blobKey: it.args.blobKey };
+  }
+}
+
+/* ---------------- signature pad ---------------- */
+let sigInk = false;
+function setupSignature() {
+  const cv = $("#sigpad"); if (!cv) return;
+  sigInk = false;
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  g.lineWidth = 2.4; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#0B2A3C";
+  let drawing = false, last = null;
+  const pt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  cv.onpointerdown = e => { drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); g.beginPath(); g.arc(last.x, last.y, 1.1, 0, Math.PI * 2); g.fillStyle = "#0B2A3C"; g.fill(); };
+  cv.onpointermove = e => {
+    if (!drawing) return; const p = pt(e);
+    g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); last = p;
+    if (!sigInk) { sigInk = true; const h = $("#sighint"); if (h) h.classList.add("hidden"); }
+  };
+  cv.onpointerup = cv.onpointercancel = () => { drawing = false; };
+}
+function signatureBlob() {
+  const cv = $("#sigpad");
+  const out = document.createElement("canvas"); out.width = cv.width; out.height = cv.height;
+  const g = out.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, 0, 0);
+  return new Promise(r => out.toBlob(r, "image/png"));
+}
+
+/* ---------------- actions ---------------- */
+async function doCheckin() {
+  toast("Getting GPS location…");
+  const pos = await getPos();
+  if (!pos) toast("GPS not available — checking in without location.", true);
+  enqueue("checkin", S.jobId, { p_lat: pos ? pos.lat : null, p_lng: pos ? pos.lng : null, p_acc: pos ? pos.acc : null });
+}
+async function doClose() {
+  const d = S.details[S.jobId];
+  const name = $("#cname").value.trim(), mob = $("#cmob").value.replace(/\D/g, "").slice(-10), work = $("#work").value.trim();
+  if (!name) { toast("Enter the customer's name.", true); $("#cname").focus(); return; }
+  if (mob && mob.length !== 10) { toast("Enter a 10-digit mobile number, or leave it empty.", true); $("#cmob").focus(); return; }
+  if (!sigInk) { toast("Ask the customer to sign in the box.", true); return; }
+  const miss = readiness(d);
+  if (miss.length) { toast("Still needed: " + miss.join(", "), true); return; }
+  const sig = await signatureBlob(); const sigKey = uid();
+  await IDB.blobPut(sigKey, sig);
+  const m = d.machine || {};
+  const fitted = d.parts.filter(p => p.status === "fitted" || p.status === "used_less")
+    .map(p => `${p.name} × ${fmtNum(p.qty_used)}${p.unit && p.unit !== "pc" ? " " + p.unit : ""}`);
+  S.closedSummary = {
+    jobNo: d.job.job_no, machine: `${m.machine_no || ""} ${m.model ? "(" + m.model + ")" : ""}`.trim(), mobile: mob,
+    text: ["*JUBI PACK — Service Report*", `Job: ${d.job.job_no} (${d.job.complaint_type})`, `Machine: ${brandOf(d)} ${m.machine_no || ""} ${m.model || ""}`.trim(),
+      `Site: ${(d.site || {}).name || ""}`, `Work done: ${work || "-"}`, `Parts fitted: ${fitted.join(", ") || "None"}`,
+      `Hour meter: ${fmtNum(d.job.hour_reading)} h`, `Engineer: ${S.session.name}`, `Closed: ${stampText(nowServer())}`, `Signed by: ${name}`].join("\n"),
+  };
+  await enqueue("close", S.jobId, { data: { customer_name: name, customer_mobile: mob, work_done: work }, sigKey });
+  go("done");
+}
+
+function openModal(html) { $("#modal").innerHTML = `<div class="modal" data-act="modalbg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; const f = $("#modal input, #modal textarea"); if (f) setTimeout(() => f.focus(), 50); }
+function closeModal() { $("#modal").innerHTML = ""; }
+let toastTimer;
+function toast(t, err) {
+  const el = $("#toast"); el.innerHTML = `<div class="toast ${err ? "err" : ""}" role="status">${esc(t)}</div>`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.innerHTML = ""), err ? 4200 : 2200);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id ? Number(b.dataset.id) : null;
+  const d = S.details[S.jobId];
+  switch (act) {
+    case "open": go("job", id); break;
+    case "back": go("jobs"); break;
+    case "tojob": go("job"); break;
+    case "tab": S.tab = b.dataset.tab; render(); break;
+    case "refresh": case "retry": sync(true); break;
+    case "skip": skipFailed(); break;
+    case "status":
+      openModal(`<h2>Sync</h2><div class="small">${S.online ? "Connected" : "No signal"} · ${S.pending} change(s) waiting to upload</div>
+        <div class="small muted">Last synced: ${S.lastSync ? esc(fmtDayTime(S.lastSync)) : "never"}</div>
+        ${S.syncError ? `<div class="banner">${esc(S.syncError.msg)}</div>` : ""}
+        <button class="btn big" data-act="retry">Sync now</button><button class="btn big line" data-act="closemodal">Close</button>`); break;
+    case "menu":
+      openModal(`<h2>${esc(S.session.name)}</h2><div class="small muted">${S.pending} change(s) waiting to upload · last synced ${S.lastSync ? esc(fmtDayTime(S.lastSync)) : "never"}</div>
+        <button class="btn big line" data-act="retry">Sync now</button>
+        <button class="btn big line" data-act="logout" style="color:var(--red)">Log out</button>
+        <button class="btn big line" data-act="closemodal">Close</button>`); break;
+    case "logout": logout(false); break;
+    case "closemodal": closeModal(); break;
+    case "modalbg": if (e.target === b) closeModal(); break;
+    case "checkin": doCheckin(); break;
+    case "brand": if (brandOf(d) !== b.dataset.brand) enqueue("save", S.jobId, { p_data: { machine_brand: b.dataset.brand } }); break;
+    case "fit": enqueue("part", S.jobId, { p_job_part: id, p_status: "fitted" }); break;
+    case "notused": enqueue("part", S.jobId, { p_job_part: id, p_status: "not_used" }); break;
+    case "undo": enqueue("part", S.jobId, { p_job_part: id, p_status: "assigned" }); break;
+    case "less": {
+      const p = d.parts.find(x => x.id === id);
+      openModal(`<h2>How many used?</h2><div class="small muted">${esc(p.name)} · assigned ${fmtNum(p.qty_assigned)}</div>
+        <form id="lessForm" data-id="${id}" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label for="lessQty">Quantity used</label><input class="input" id="lessQty" type="number" inputmode="decimal" min="0.1" step="any" max="${p.qty_assigned}" required></div>
+        <div class="xs muted">The rest goes back to stock.</div>
+        <button class="btn big" type="submit">Save</button><button class="btn big line" type="button" data-act="closemodal">Cancel</button></form>`);
+      break;
+    }
+    case "request":
+      openModal(`<h2>Request a part</h2><div class="small muted">Head office will approve and send it.</div>
+        <form id="reqForm" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label for="reqText">Part name or number</label><input class="input" id="reqText" required placeholder="e.g. Brake shoe set"></div>
+        <div class="field"><label for="reqQty">Quantity</label><input class="input" id="reqQty" type="number" inputmode="decimal" min="1" step="any" value="1" required></div>
+        <div class="field"><label for="reqNote">Note (optional)</label><input class="input" id="reqNote" placeholder="Why it is needed"></div>
+        <button class="btn big" type="submit">Send request</button><button class="btn big line" type="button" data-act="closemodal">Cancel</button></form>`);
+      break;
+    case "photo": captureKind = b.dataset.kind; $("#cam").value = ""; $("#cam").click(); break;
+    case "signoff": go("signoff"); break;
+    case "clearsig": setupSignature(); { const h = $("#sighint"); if (h) h.classList.remove("hidden"); } break;
+    case "close": doClose(); break;
+  }
+});
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === "loginForm") {
+    const err = $("#loginErr"), btn = f.querySelector("button");
+    btn.disabled = true; btn.textContent = "Logging in…"; err.classList.add("hidden");
+    try { await login($("#mobile").value, $("#pin").value); }
+    catch (ex) { err.textContent = ex.offline ? "No internet. Logging in needs signal the first time." : friendly(ex.message); err.classList.remove("hidden"); btn.disabled = false; btn.textContent = "Log in"; }
+  } else if (f.id === "lessForm") {
+    const id = Number(f.dataset.id), q = Number($("#lessQty").value), p = S.details[S.jobId].parts.find(x => x.id === id);
+    if (!(q > 0 && q < Number(p.qty_assigned))) { toast(`Enter a number between 0 and ${fmtNum(p.qty_assigned)}`, true); return; }
+    closeModal(); enqueue("part", S.jobId, { p_job_part: id, p_status: "used_less", p_qty_used: q });
+  } else if (f.id === "reqForm") {
+    const t = $("#reqText").value.trim(), q = Number($("#reqQty").value) || 1, note = $("#reqNote").value.trim();
+    if (!t) return;
+    closeModal(); enqueue("request", S.jobId, { p_text: t, p_qty: q, p_note: note }); toast("Request sent to head office");
+  }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "cam") { handlePhoto(el.files && el.files[0]); return; }
+  if (el.dataset && el.dataset.save && S.view === "job") {
+    const key = el.dataset.save; let val = el.value.trim();
+    const d = S.details[S.jobId]; if (!d) return;
+    const cur = d.job[key] ?? "";
+    if (String(cur) === val) return;
+    if (key === "hour_reading") {
+      const n = num(val.replace(/[^0-9.]/g, ""));
+      if (val && (n === null || isNaN(n))) { toast("Enter the hour reading as a number.", true); return; }
+      const last = (d.machine || {}).last_hours;
+      if (n !== null && last != null && n < Number(last)) toast(`Reading is lower than last time (${fmtNum(last)} h). Please re-check.`, true);
+    }
+    enqueue("save", S.jobId, { p_data: { [key]: val } });
+  }
+});
+document.addEventListener("focusout", () => setTimeout(() => { if (!isTyping() && !S.syncing && S.view === "job") render(); }, 150));
+window.addEventListener("online", () => { S.online = true; sync(); });
+window.addEventListener("offline", () => { S.online = false; renderStatus(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+setInterval(() => { if (document.visibilityState === "visible") sync(); }, 60000);
+
+/* =====================================================================
+   DEMO server — same functions as the Supabase database, kept on the phone.
+   Used only when config.js is empty.
+   ===================================================================== */
+const Demo = (() => {
+  const KEY = "jp_demo_db_v3";
+  const now = () => new Date().toISOString();
+  function seed() {
+    const t = Date.now();
+    return {
+      seq: 100,
+      engineers: [{ id: 1, name: "Test Engineer", mobile: "9999999999", pin: "test1234" }],
+      sessions: {},
+      sites: [{ id: 1, name: "Samsung Sriperumbudur", city: "Sriperumbudur" }, { id: 2, name: "Demo client site", city: "Chennai" }],
+      machines: [
+        { id: 1, machine_no: "JP-FL-0142", model: "BYD EL30-Pro", serial_no: "50201263077", site_id: 1, warranty_end: "2028-06-30", last_hours: 2410, plate_type: "EL30-Pro", plate_mfg: "2026.06", plate_capacity: "3000 kg", plate_voltage: "80 V" },
+        { id: 2, machine_no: "JP-FL-0098", model: "BYD ECB30", serial_no: "", site_id: 2, warranty_end: "2025-12-31", last_hours: 4980 },
+      ],
+      jobs: [
+        { id: 1, job_no: "JC-2612-0001", machine_id: 1, site_id: 1, engineer_id: 1, complaint_type: "Breakdown", problem: "Hydraulic leak, mast not lifting", status: "assigned", due_date: now().slice(0, 10), assigned_at: new Date(t - 3 * 3600e3).toISOString() },
+        { id: 2, job_no: "JC-2612-0002", machine_id: 2, site_id: 2, engineer_id: 1, complaint_type: "Preventive service", problem: "500-hour service due", status: "assigned", due_date: now().slice(0, 10), assigned_at: new Date(t - 2 * 3600e3).toISOString() },
+      ],
+      parts: [{ id: 1, part_no: "SAMPLE-SEAL-01", name: "Lift cylinder seal kit", unit: "pc" }, { id: 2, part_no: "SAMPLE-OIL-01", name: "Hydraulic oil", unit: "litre" }, { id: 3, part_no: "SAMPLE-FLT-01", name: "Hydraulic filter", unit: "pc" }],
+      job_parts: [
+        { id: 1, job_id: 1, part_id: 1, qty_assigned: 1, billing: "warranty", issue_from: "Chennai store", status: "assigned" },
+        { id: 2, job_id: 1, part_id: 2, qty_assigned: 4, billing: "chargeable", issue_from: "Engineer van", status: "assigned" },
+        { id: 3, job_id: 2, part_id: 3, qty_assigned: 1, billing: "chargeable", issue_from: "Chennai store", status: "assigned" },
+      ],
+      photos: [], requests: [], tickets: {},
+      events: [{ job_id: 1, at: new Date(t - 3 * 3600e3).toISOString(), text: "Job assigned by head office" }, { job_id: 2, at: new Date(t - 2 * 3600e3).toISOString(), text: "Job assigned by head office" }],
+    };
+  }
+  let db;
+  const load = () => { if (!db) { try { db = JSON.parse(localStorage.getItem(KEY)); } catch (_) {} if (!db) { db = seed(); save(); } } return db; };
+  const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+  const fail = code => { const e = new Error(code); e.server = true; throw e; };
+  const me = tok => { const s = load().sessions[tok]; if (!s) fail("SESSION_EXPIRED"); return s; };
+  function myJob(tok, id, open = true) {
+    const m = me(tok), j = db.jobs.find(x => x.id === id);
+    if (!j || j.engineer_id !== m) fail("NOT_YOUR_JOB");
+    if (open && (j.status === "closed" || j.status === "cancelled")) fail("JOB_CLOSED");
+    return j;
+  }
+  const ev = (job_id, text) => db.events.push({ job_id, at: now(), text });
+  function detail(id) {
+    const j = db.jobs.find(x => x.id === id);
+    return JSON.parse(JSON.stringify({
+      job: j, site: db.sites.find(s => s.id === j.site_id), machine: db.machines.find(m => m.id === j.machine_id),
+      parts: db.job_parts.filter(p => p.job_id === id).map(p => { const pt = db.parts.find(x => x.id === p.part_id); return { ...p, part_no: pt.part_no, name: pt.name, unit: pt.unit }; }),
+      photos: db.photos.filter(p => p.job_id === id).map(p => ({ kind: p.kind, received_at: p.received_at })),
+      events: db.events.filter(e => e.job_id === id).sort((a, b) => a.at.localeCompare(b.at)),
+      requests: db.requests.filter(r => r.job_id === id),
+    }));
+  }
+  const F = {
+    server_now: () => now(),
+    engineer_login({ p_mobile, p_pin }) {
+      const mob = String(p_mobile || "").replace(/\D/g, "").slice(-10);
+      const e = load().engineers.find(x => x.mobile === mob);
+      if (!e || e.pin !== String(p_pin)) return { error: "LOGIN_FAILED" };
+      const token = uid(); db.sessions[token] = e.id;
+      return { token, name: e.name, engineer_id: e.id, server_now: now() };
+    },
+    engineer_logout({ p_token }) { delete load().sessions[p_token]; },
+    my_jobs({ p_token }) {
+      const m = me(p_token); const week = Date.now() - 7 * 864e5;
+      const order = { in_progress: 0, assigned: 1, closed: 2 };
+      return db.jobs.filter(j => j.engineer_id === m && j.status !== "cancelled" && (j.status !== "closed" || Date.parse(j.closed_at) > week))
+        .map(j => { const s = db.sites.find(x => x.id === j.site_id), mc = db.machines.find(x => x.id === j.machine_id), jp = db.job_parts.filter(p => p.job_id === j.id);
+          return { id: j.id, job_no: j.job_no, status: j.status, complaint_type: j.complaint_type, problem: j.problem, due_date: j.due_date, assigned_at: j.assigned_at, checkin_at: j.checkin_at, closed_at: j.closed_at,
+            site_name: s && s.name, machine_no: mc && mc.machine_no, model: mc && mc.model, parts_total: jp.length, parts_done: jp.filter(p => p.status !== "assigned").length,
+            photo_kinds: new Set(db.photos.filter(p => p.job_id === j.id).map(p => p.kind)).size }; })
+        .sort((a, b) => order[a.status] - order[b.status] || a.id - b.id);
+    },
+    job_detail({ p_token, p_job }) { myJob(p_token, p_job, false); return detail(p_job); },
+    job_checkin({ p_token, p_job, p_lat, p_acc }) {
+      const j = myJob(p_token, p_job);
+      if (!j.checkin_at) { j.checkin_at = now(); j.status = "in_progress"; ev(p_job, "Checked in on site · " + (p_lat == null ? "GPS not available" : "GPS ±" + Math.round(p_acc || 0) + " m")); }
+      return detail(p_job);
+    },
+    job_save({ p_token, p_job, p_data }) {
+      const j = myJob(p_token, p_job);
+      for (const k in p_data) {
+        if (k === "hour_reading") { const v = num(String(p_data[k]).replace(/[^0-9.]/g, "")); if (v !== null && v !== j.hour_reading) ev(p_job, "Hour meter " + fmtNum(v) + " h"); j.hour_reading = v; }
+        else if (k === "machine_brand") { if (!BRANDS.includes(p_data[k])) fail("BAD_BRAND"); if (j.machine_brand !== p_data[k]) ev(p_job, "Machine brand · " + p_data[k]); j.machine_brand = p_data[k]; }
+        else j[k] = p_data[k];
+      }
+      return detail(p_job);
+    },
+    part_update({ p_token, p_job_part, p_status, p_qty_used }) {
+      const p = load().job_parts.find(x => x.id === p_job_part); if (!p) fail("PART_NOT_FOUND");
+      myJob(p_token, p.job_id);
+      const nm = db.parts.find(x => x.id === p.part_id).name;
+      if (p_status === "used_less" && !(p_qty_used > 0 && p_qty_used < p.qty_assigned)) fail("BAD_QTY");
+      p.status = p_status; p.qty_used = p_status === "fitted" ? p.qty_assigned : p_status === "used_less" ? p_qty_used : p_status === "not_used" ? 0 : null;
+      p.fitted_at = p_status === "assigned" ? null : now();
+      ev(p.job_id, p_status === "fitted" ? `Fitted ${nm} × ${p.qty_used}` : p_status === "used_less" ? `Used ${p.qty_used} of ${p.qty_assigned} · ${nm}` : p_status === "not_used" ? `Not used · ${nm}` : `Undo · ${nm}`);
+      return detail(p.job_id);
+    },
+    part_request({ p_token, p_job, p_text, p_qty, p_note }) {
+      myJob(p_token, p_job); if (!String(p_text || "").trim()) fail("PART_TEXT_REQUIRED");
+      db.requests.push({ job_id: p_job, part_text: p_text, qty: p_qty || 1, note: p_note, status: "pending", created_at: now() });
+      ev(p_job, `Requested part from head office · ${p_text} × ${p_qty || 1}`); return detail(p_job);
+    },
+    photo_ticket({ p_token, p_job, p_kind }) { myJob(p_token, p_job); const path = `${p_job}/${p_kind}-${uid()}.${p_kind === "signature" ? "png" : "jpg"}`; db.tickets[path] = { job: p_job, kind: p_kind }; return { path }; },
+    photo_add({ p_token, p_job, p_kind, p_path }) {
+      myJob(p_token, p_job); const t = load().tickets[p_path]; if (!t || t.job !== p_job || t.kind !== p_kind) fail("BAD_UPLOAD_PATH");
+      delete db.tickets[p_path];
+      db.photos.push({ job_id: p_job, kind: p_kind, path: p_path, received_at: now() }); ev(p_job, "Photo · " + KIND_LABEL[p_kind]); return detail(p_job);
+    },
+    job_close({ p_token, p_job, p_data }) {
+      const j = myJob(p_token, p_job); const miss = [];
+      if (!j.checkin_at) miss.push("check-in");
+      if (j.hour_reading == null) miss.push("hour reading");
+      if (!j.machine_brand) miss.push("machine brand");
+      if (new Set(db.photos.filter(p => p.job_id === p_job).map(p => p.kind)).size < 4) miss.push("all 4 photos");
+      if (db.job_parts.some(p => p.job_id === p_job && p.status === "assigned")) miss.push("confirm every spare part");
+      if (!String(p_data.customer_name || "").trim()) miss.push("customer name");
+      if (!p_data.signature_path || !db.tickets[p_data.signature_path]) miss.push("customer signature");
+      if (miss.length) fail("MISSING: " + miss.join(", "));
+      delete db.tickets[p_data.signature_path];
+      Object.assign(j, { status: "closed", closed_at: now(), customer_name: p_data.customer_name, customer_mobile: p_data.customer_mobile, work_done: p_data.work_done || j.work_done, signature_path: p_data.signature_path });
+      const mc = db.machines.find(x => x.id === j.machine_id); if (mc) { if (j.hour_reading != null) mc.last_hours = j.hour_reading; mc.brand = j.machine_brand; }
+      ev(p_job, "Job closed · signed by " + p_data.customer_name); return detail(p_job);
+    },
+  };
+  return {
+    async rpc(fn, args) {
+      await sleep(120);
+      if (!F[fn]) fail("Unknown function " + fn);
+      try { const r = F[fn](args); save(); return r === undefined ? null : JSON.parse(JSON.stringify(r)); }
+      catch (e) { db = null; throw e; } // reload from storage on error (undo partial change)
+    },
+    reset() { localStorage.removeItem(KEY); db = null; },
+  };
+})();
+
+/* ---------------- start ---------------- */
+(async function start() {
+  loadSession();
+  if (S.session) {
+    S.view = "jobs";
+    try { await restoreLocalPhotos(); S.pending = (await IDB.all()).length; } catch (_) {}
+  }
+  render();
+  if (S.session) sync();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
